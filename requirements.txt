@@ -1,3 +1,8 @@
 requests
 pandas
+numpy
+pyarrow
 holidays
+airbase
+matplotlib
+scikit-learn
