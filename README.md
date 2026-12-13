@@ -1,4 +1,4 @@
-# Predictia PM2.5 in Bucuresti pentru urmatoarele 1-4 zile
+# Predictia aerului in Bucuresti pentru urmatoarele 1-4 zile
 
 Proiect Data Mining (master). Pornind de la conditiile din ziua curenta, prezicem
 concentratia medie zilnica de PM2.5 peste 1, 2, 3 si 4 zile si analizam cum se
