@@ -23,6 +23,35 @@ def save(fig, name):
     plt.close(fig)
 
 
+def daily_series(df):
+    """
+    PM2.5 pe zi si statie, refacut din toate coloanele (azi, urmatoarele 4 zile,
+    ultimele 3 zile). Prinde si zile care nu au rand propriu in dataset.
+    """
+    offsets = {"pm2_5": 0, **{f"pm2_5_next{h}": h for h in range(1, 5)},
+               **{f"pm2_5_lag{k}": -k for k in range(1, 4)}}
+    parts = [pd.DataFrame({"station": df.station, "date": df.date + pd.Timedelta(days=h),
+                           "pm2_5": df[column]}) for column, h in offsets.items()]
+    return pd.concat(parts).dropna().drop_duplicates(["station", "date"])
+
+
+def who_statistics(df):
+    """
+    Recomandarile OMS 2021 pentru PM2.5: media anuala cel mult 5 ug/m3, iar pentru
+    mediile zilnice 15 ug/m3 ca percentila 99 (cam 3-4 depasiri pe an).
+    """
+    days = daily_series(df)
+    groups = days.groupby(["station", days.date.dt.year.rename("an")]).pm2_5
+    table = pd.DataFrame({
+        "zile": groups.size(),
+        "media": groups.mean(),
+        "percentila_99": groups.quantile(0.99),
+        "zile_peste_15_%": groups.apply(lambda v: 100 * (v > 15).mean()),
+    }).round(1)
+    table.to_csv(OUT / "oms_pe_an.csv")
+    print("\nRECOMANDARI OMS, pe statie si an\n", table.to_string())
+
+
 def seasonality(df):
     table = df.pivot_table(index="month", columns="station", values="pm2_5")
     fig, ax = plt.subplots(figsize=(8, 4.5))
@@ -147,6 +176,7 @@ def free_day_effect(df):
 def main():
     OUT.mkdir(exist_ok=True)
     df = pd.read_csv("data/air_quality_daily.csv", parse_dates=["date"])
+    who_statistics(df)
     seasonality(df)
     distribution(df)
     correlations(df)
