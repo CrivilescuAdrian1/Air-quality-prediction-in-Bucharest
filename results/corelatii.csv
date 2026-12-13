@@ -1,0 +1,10 @@
+,azi,peste_1_zi,peste_4_zile
+temperature_mean,-0.533,-0.565,-0.57
+humidity_mean,0.344,0.319,0.352
+pressure_mean,0.228,0.326,0.324
+wind_mean,-0.256,-0.185,-0.014
+precip_sum,-0.149,-0.145,-0.039
+precip_3d,-0.18,-0.124,-0.032
+is_weekend,-0.02,-0.037,0.056
+is_holiday,0.027,0.034,0.027
+is_heating_season,0.553,0.551,0.549

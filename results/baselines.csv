@@ -1,0 +1,9 @@
+orizont,metoda,MAE,RMSE,R2
+1,persistenta,3.929,6.131,0.448
+1,media lunara,4.772,7.268,0.224
+2,persistenta,5.163,8.002,0.024
+2,media lunara,4.767,7.228,0.204
+3,persistenta,5.685,8.46,-0.133
+3,media lunara,4.776,7.266,0.164
+4,persistenta,5.84,8.924,-0.269
+4,media lunara,4.762,7.238,0.165
